@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Table d'Or - Restaurant Gastronomique</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        :root {
+            --bg: #121212;
+            --text: #f5f5f5;
+            --accent: #d4a373; /* Or chaud élégant */
+            --secondary: #8b6f47;
+            --dark: #0a0a0a;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 25px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            transition: background 0.4s;
+        }
+        header.scrolled { background: rgba(18,18,18,0.95); backdrop-filter: blur(12px); }
+        .logo { font-family: 'Playfair Display', serif; font-size: 2rem; color: var(--accent); }
+        nav ul { list-style: none; display: flex; gap: 35px; }
+        nav a { color: var(--text); text-decoration: none; font-weight: 500; transition: color 0.3s; }
+        nav a:hover { color: var(--accent); }
+        section { padding: 120px 5%; min-height: 100vh; display: flex; align-items: center; justify-content: center; flex-direction: column; text-align: center; }
+        #hero {
+            background: linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.65)), url('https://source.unsplash.com/random/1920x1080/?restaurant,food,elegant') no-repeat center/cover fixed;
+            height: 100vh;
+        }
+        .hero-content h1 { font-family: 'Playfair Display', serif; font-size: 4.5rem; margin-bottom: 20px; color: var(--accent); }
+        .hero-content p { font-size: 1.6rem; max-width: 800px; margin-bottom: 50px; }
+        .btn {
+            padding: 16px 45px;
+            background: var(--accent);
+            color: #121212;
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: 50px;
+            transition: all 0.3s;
+        }
+        .btn:hover { transform: translateY(-5px); box-shadow: 0 15px 30px rgba(212,163,115,0.3); }
+        h2 { font-family: 'Playfair Display', serif; font-size: 3.2rem; margin-bottom: 60px; color: var(--accent); }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 40px; max-width: 1300px; width: 100%; }
+        .card {
+            background: rgba(255,255,255,0.04);
+            padding: 40px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            transition: transform 0.4s;
+        }
+        .card:hover { transform: translateY(-15px); }
+        .gallery-item { position: relative; overflow: hidden; border-radius: 20px; }
+        .gallery-item img { width: 100%; height: 400px; object-fit: cover; transition: transform 0.6s; }
+        .gallery-item:hover img { transform: scale(1.12); }
+        .overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(transparent, var(--secondary));
+            display: flex;
+            align-items: flex-end;
+            padding: 30px;
+            color: white;
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+        .gallery-item:hover .overlay { opacity: 1; }
+        /* Bouton WhatsApp flottant */
+        .whatsapp-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #25D366;
+            color: white;
+            width: 65px;
+            height: 65px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            box-shadow: 0 8px 20px rgba(37,211,102,0.4);
+            z-index: 1000;
+            transition: all 0.3s;
+            animation: pulse 2s infinite;
+        }
+        .whatsapp-btn:hover {
+            transform: scale(1.15);
+            box-shadow: 0 12px 30px rgba(37,211,102,0.6);
+        }
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(37,211,102,0.4); }
+            70% { box-shadow: 0 0 0 15px rgba(37,211,102,0); }
+            100% { box-shadow: 0 0 0 0 rgba(37,211,102,0); }
+        }
+        footer { padding: 60px; background: var(--dark); text-align: center; }
+        @media (max-width: 768px) {
+            .hero-content h1 { font-size: 3.2rem; }
+            .hero-content p { font-size: 1.3rem; }
+            nav ul { flex-direction: column; gap: 20px; background: rgba(18,18,18,0.95); position: absolute; top: 100%; left: 0; width: 100%; padding: 20px; display: none; }
+            nav ul.active { display: flex; }
+        }
+    </style>
+</head>
+<body>
+
+    <header id="header">
+        <div class="logo">Ali restaurant</div>
+        <nav>
+            <ul>
+                <li><a href="#hero">Accueil</a></li>
+                <li><a href="#about">À propos</a></li>
+                <li><a href="#menu">Menu</a></li>
+                <li><a href="#gallery">Galerie</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="hero">
+        <div class="hero-content">
+            <h1>Ali restaurant</h1>
+            <p>Cuisine raffinée et saveurs authentiques dans une ambiance chaleureuse</p>
+            <a href="#contact" class="btn">Réserver une table</a>
+        </div>
+    </section>
+
+    <section id="about">
+        <h2>Notre Histoire</h2>
+        <p style="max-width: 900px; font-size: 1.2rem;">
+            Depuis 2018, La Table d'Or propose une expérience gastronomique unique alliant tradition et modernité. 
+            Nos chefs sélectionnent les meilleurs produits de saison pour vous offrir des plats inoubliables.
+        </p>
+    </section>
+
+    <section id="menu">
+        <h2>Notre Menu</h2>
+        <div class="grid">
+            <div class="card">
+                <h3>Entrées</h3>
+                <p>Foie gras poêlé • Carpaccio de saint-jacques • Velouté de cèpes...</p>
+            </div>
+            <div class="card">
+                <h3>Plats</h3>
+                <p>Filet de bœuf Rossini • Homard breton • Risotto aux truffes...</p>
+            </div>
+            <div class="card">
+                <h3>Desserts</h3>
+                <p>Soufflé au chocolat grand cru • Mille-feuille revisité • Assiette de fromages affinés</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="gallery">
+        <h2>Ambiance & Plats</h2>
+        <div class="grid">
+            <div class="gallery-item">
+                <img src="images/restaurant2.jpg" alt="Intérieur">
+                <div class="overlay"><h3>Salle élégante</h3></div>
+            </div>
+            <div class="gallery-item">
+                <img src="images/plat1.jpg" alt="Plat 1">
+                <div class="overlay"><h3>Nos créations</h3></div>
+            </div>
+            <div class="gallery-item">
+                <img src="images/dessert1.jpg" alt="Dessert">
+                <div class="overlay"><h3>Desserts signatures</h3></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <h2>Réservation & Contact</h2>
+        <p style="font-size: 1.2rem;">
+            Rue UGB, NB2 Saint-Louis<br>
+            Téléphone : <a href="tel:+221772198071" style="color: var(--accent);">01 23 45 67 89</a><br>
+            Ouvert du lundi au dimanche, 12h-14h30 & 19h-23h
+        </p>
+        <a href="#hero" class="btn">Réserver en ligne (bientôt)</a>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Ali restaurant - Tous droits réservés</p>
+    </footer>
+
+    <!-- Bouton WhatsApp flottant - À MODIFIER -->
+    <a href="https://wa.me/221772198071?text=Bonjour%20!%20Je%20souhaiterais%20commander%20ou%20réserver%20une%20table." 
+       class="whatsapp-btn" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script>
+        // Header transparent au scroll
+        window.addEventListener('scroll', () => {
+            document.getElementById('header').classList.toggle('scrolled', window.scrollY > 50);
+        });
+    </script>
+</body>
+</html>
